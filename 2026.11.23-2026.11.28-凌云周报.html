@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>V1.1 版本迭代项目管理周报（2026.11.23 - 2026.11.28）</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 28px 18px 60px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .report-header {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 55%, #3b82f6 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 30px 32px;
+      box-shadow: 0 10px 28px rgba(37, 99, 235, 0.22);
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .report-header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 22px;
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .header-meta span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-light {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-light:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 12.5px;
+      color: var(--success);
+      font-weight: 500;
+    }
+
+    /* Section Card */
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .section-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Highlight Banner */
+    .summary-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    .highlight-card {
+      background: var(--primary-soft);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 14px 16px;
+    }
+
+    .highlight-card.green {
+      background: var(--success-soft);
+      border-left-color: var(--success);
+    }
+
+    .highlight-card h4 {
+      font-size: 14.5px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    .highlight-card p {
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 8px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: #f8fafc;
+      color: #334155;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: #fafcff;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warning-soft); color: var(--warning); }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-gray { background: #f1f5f9; color: #475569; }
+
+    /* Timeline / Batches */
+    .timeline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 8px;
+    }
+
+    .batch-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: #fcfdff;
+    }
+
+    .batch-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .batch-title {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: #0f172a;
+    }
+
+    .batch-list {
+      list-style: none;
+      font-size: 13px;
+      color: #334155;
+    }
+
+    .batch-list li {
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .batch-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Two-column Cards */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .info-block {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      background: #f8fafc;
+    }
+
+    .info-block h4 {
+      font-size: 14.5px;
+      color: #0f172a;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-block ul {
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: #334155;
+    }
+
+    .info-block li {
+      margin-bottom: 6px;
+    }
+
+    /* Plan List */
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+    }
+
+    .plan-item {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--indigo);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #ffffff;
+    }
+
+    .plan-step {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--indigo);
+      margin-bottom: 4px;
+    }
+
+    .plan-text {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    .note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border: 1px dashed #cbd5e1;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 26px;
+    }
+
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .header-actions {
+        display: none;
+      }
+      .section, .kpi-card {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="report-header">
+      <div>
+        <h1>V1.1 版本迭代项目管理周报</h1>
+        <div class="header-meta">
+          <span><strong>周报周期：</strong>2026.11.23 - 2026.11.28</span>
+          <span><strong>当前阶段：</strong>全量需求收尾 &amp; 集中回归测试</span>
+          <span><strong>产品总负责：</strong>杰克</span>
+          <span><strong>整体验收节点：</strong>2026.11.28 下午</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-light" onclick="window.print()">打印 / 导出 PDF</button>
+      </div>
+    </header>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">V1.1 总需求数</div>
+        <div class="kpi-value">23 项</div>
+        <div class="kpi-sub">运营需求 12 项 · 产品需求 11 项</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">需求开发与提测率</div>
+        <div class="kpi-value">100%</div>
+        <div class="kpi-sub">go后端全部已完成 · 各端均已提测</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">当前状态分布</div>
+        <div class="kpi-value">23 / 23</div>
+        <div class="kpi-sub">全部处于「需求测试中」收尾阶段</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">版本风险评级</div>
+        <div class="kpi-value" style="color: var(--success);">低风险</div>
+        <div class="kpi-sub">整体可控，无阻塞性上线风险</div>
+      </div>
+    </section>
+
+    <!-- 0. 整体进度说明 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">0</span>
+        本周整体进度总览
+      </div>
+      <div class="summary-box">
+        <div class="highlight-card">
+          <h4>1. 开发全量收尾，聚焦细节优化</h4>
+          <p>V1.1 版本全部 23 项需求均已完成核心开发与提测，整体进入测试收尾阶段。当前各端正配合测试反馈进行局部交互、边界校验及细节问题完善，待修整闭环后统一提交验收。</p>
+        </div>
+        <div class="highlight-card green">
+          <h4>2. 11月28日下午正式启动整体验收</h4>
+          <p>计划于 <strong>2026.11.28 下午</strong> 正式启动版本整体验收，验收范围涵盖：<strong>运营业务验收、UI 视觉走查验收、三方广告对接及埋点数据上报验收</strong>。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 功能范围、负责人、估时（去重）、剩余工作量及依赖 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">1</span>
+        各端功能范围、研发负责人、去重估时与依赖关系
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>模块 / 终端</th>
+              <th>研发负责人</th>
+              <th>功能范围（实际排期需求清单）</th>
+              <th>组织估时结果（去重统计）</th>
+              <th>剩余工作量</th>
+              <th>模块间依赖关系</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>go 后端</strong><br><span class="badge badge-green">支撑 21 项</span></td>
+              <td>壹白（10项）<br>亮亮（11项）</td>
+              <td>除「三端换肤」「前端话题不展示标题」外全部 21 项业务接口、免登录鉴权、收费/支付渠道、AI权益、UP主模式、SEO/广告/渠道数据服务。</td>
+              <td>
+                <strong>整体去重：7天</strong>（11/20 - 11/26）<br>
+                • <strong>壹白：</strong>11/20 - 11/25（首尾跨度 <strong>6天</strong>，实际排期去重 <strong>5天</strong>，11/22无排期）<br>
+                • <strong>亮亮：</strong>11/20 - 11/26（连续排期去重 <strong>7天</strong>）
+              </td>
+              <td>接口已 100% 完成；仅剩配合前端/APP联调微调及测试 BUG 尾项修复（约 0.5 人日）。</td>
+              <td>上游依赖产品原型（杰克 11/15-11/18 完成）；作为管理后台、Web、H5、APP 的接口与数据底座。</td>
+            </tr>
+            <tr>
+              <td><strong>管理后台 Web</strong><br><span class="badge badge-blue">覆盖 18 项</span></td>
+              <td>大童（18项）</td>
+              <td>帖子收费配置、后台数据概览与查询、动漫/漫画小说收费编辑、AI权益配置、违规词库管理、私信与批量赠送权益、渠道数据界面、推广邀请/公告/UP主后台、SEO/广告/落地页/支付渠道配置、帖子评论优化、全界面表格页签拉通、导航页处理等。</td>
+              <td>
+                <strong>整体去重：7天</strong>（11/20 - 11/26）<br>
+                • <strong>大童：</strong>11/20 - 11/26（连续排期去重 <strong>7天</strong>）<br>
+                <span style="font-size:12px;color:var(--muted);">注：排期表Row 6开始时间“2006/11/23”按2026/11/23校正统计</span>
+              </td>
+              <td>18 项全部已提测；剩余全界面表格页签样式一致性检查及测试细节修复（约 0.5 人日）。</td>
+              <td>强依赖 go 后端配置接口与字段定义；为客户端 Web/H5/APP 的公告、广告、词库、支付配置提供数据支撑。</td>
+            </tr>
+            <tr>
+              <td><strong>客户端 Web</strong><br><span class="badge badge-indigo">覆盖 15 项</span></td>
+              <td>雷奥（6项）<br>迪卢克（7项+2项同源）</td>
+              <td>
+                <strong>雷奥：</strong>免登录、帖子收费、推广邀请、公告弹窗、UP主模式、草稿优化。<br>
+                <strong>迪卢克：</strong>三端换肤、SEO对接、广告+埋点、落地页、支付渠道、渠道对接、话题不展示标题；另「APP下载入口」「导航页处理」状态已提测（同H5同步交付）。
+              </td>
+              <td>
+                <strong>整体去重：7天</strong>（11/19 - 11/25）<br>
+                • <strong>雷奥：</strong>11/20 - 11/25（去重 <strong>6天</strong>）<br>
+                • <strong>迪卢克：</strong>11/19 - 11/25（去重 <strong>7天</strong>）
+              </td>
+              <td>全部已提测；剩余 SEO 标签微调、UI 走查还原及浏览器兼容性细节修复（约 0.5 人日）。</td>
+              <td>依赖 go 后端业务接口、管理后台配置及 UI 走查基准；「广告+埋点」需配合三方联调验证。</td>
+            </tr>
+            <tr>
+              <td><strong>客户端 H5</strong><br><span class="badge badge-indigo">覆盖 15 项</span></td>
+              <td>雷奥（6项）<br>迪卢克（9项）</td>
+              <td>
+                <strong>雷奥：</strong>免登录、帖子收费、推广邀请、公告弹窗、UP主模式、草稿优化。<br>
+                <strong>迪卢克：</strong>三端换肤、SEO对接、广告+埋点、落地页、支付渠道、APP下载入口、导航页处理、渠道对接、话题不展示标题。
+              </td>
+              <td>
+                <strong>整体去重：7天</strong>（11/19 - 11/25）<br>
+                • <strong>雷奥：</strong>11/20 - 11/25（去重 <strong>6天</strong>）<br>
+                • <strong>迪卢克：</strong>11/19 - 11/25（去重 <strong>7天</strong>）
+              </td>
+              <td>全部已提测；剩余落地页/APP下载唤醒适配、移动端浏览器细节问题修复（约 0.5 人日）。</td>
+              <td>与客户端 Web 共用研发人力与大部分后端契约；「APP下载入口」「渠道对接」需与 APP 唤醒链路联调。</td>
+            </tr>
+            <tr>
+              <td><strong>APP 端</strong><br><span class="badge badge-amber">覆盖 15 项</span></td>
+              <td>拉尔夫（5项）<br>清远（10项）</td>
+              <td>
+                <strong>拉尔夫：</strong>免登录、推广邀请、公告弹窗、三端换肤、广告+埋点。<br>
+                <strong>清远：</strong>帖子收费、后台数据概览埋点、违规词库、渠道数据、UP主模式、落地页、支付渠道、草稿优化、渠道对接、话题不展示标题。
+              </td>
+              <td>
+                <strong>整体去重：6天</strong>（11/20 - 11/25）<br>
+                • <strong>拉尔夫：</strong>11/20 - 11/23（去重 <strong>4天</strong>）<br>
+                • <strong>清远：</strong>11/20 - 11/25（首尾跨度 <strong>6天</strong>，实际排期去重 <strong>5天</strong>，11/22无排期）
+              </td>
+              <td>全部已提测；剩余打包验证、三方广告 SDK 埋点核对及 UI 细节微调（约 0.5-1 人日）。</td>
+              <td>依赖 go 后端接口及管理后台策略下发；与 H5 共同完成渠道归因及下载拉起闭环。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <strong>组织估时统计口径说明：</strong>严格按排期表计算，go后端以「开始时间 - 结束时间」为准，管理后台/Web/H5/APP以「开始时间 - 提测时间」为准；采用<strong>人员维度日期首尾合并去重统计</strong>（未按单条需求工时简单累加）。另注：雷奥、迪卢克同时承担 Web 与 H5 双端开发，跨端合并去重后个人总投入仍分别为 6 天、7 天；产品（杰克 11/15-11/18 去重 4 天）与测试（魏新/左一/林天舒 11/21-11/28 去重 8 天）协同推进。
+      </div>
+    </section>
+
+    <!-- 2. 分批提测、开发完成及集中回归验收节点 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">2</span>
+        分批提测节奏、开发完成节点与集中回归验收计划
+      </div>
+      <div class="timeline-grid">
+        <div class="batch-card">
+          <div class="batch-head">
+            <span class="batch-title">第一批提测（基础与主链路）</span>
+            <span class="badge badge-green">11.20 - 11.22</span>
+          </div>
+          <ul class="batch-list">
+            <li><strong>11/20：</strong>后端完成「免登录、推广邀请、渠道对接」；Web/H5 提测「社区话题不展示标题」。</li>
+            <li><strong>11/21：</strong>后端完成「帖子收费、AI权益、私信赠送、支付渠道、APP下载入口」；后台提测「全界面表格页签」；Web/H5 提测「免登录、支付渠道」；APP 提测「免登录、帖子收费、数据概览、渠道对接」。</li>
+            <li><strong>11/22：</strong>后端完成「草稿优化」；Web/H5 提测「推广邀请、公告弹窗、三端换肤、草稿优化」。</li>
+          </ul>
+        </div>
+
+        <div class="batch-card">
+          <div class="batch-head">
+            <span class="batch-title">第二批提测（核心业务联动）</span>
+            <span class="badge badge-blue">11.23 - 11.24</span>
+          </div>
+          <ul class="batch-list">
+            <li><strong>11/23：</strong>后端完成「数据概览、动漫漫画收费、渠道数据、公告弹窗、落地页、表格页签」；后台提测「帖子收费、AI权益、私信赠送、推广邀请、支付渠道、APP下载入口」；Web/H5 提测「帖子收费、广告+埋点、落地页、APP下载入口(H5)、渠道对接」；APP 提测「推广邀请、公告弹窗、三端换肤、广告+埋点」。</li>
+            <li><strong>11/24：</strong>后端完成「违规词库、帖子评论优化、导航页」；后台提测「数据概览、动漫漫画收费、渠道数据、公告弹窗、导航页」；H5 提测「导航页」；APP 提测「违规词库、渠道数据、UP主模式、话题不展示标题」。</li>
+          </ul>
+        </div>
+
+        <div class="batch-card">
+          <div class="batch-head">
+            <span class="batch-title">第三批提测（收尾全量合流）</span>
+            <span class="badge badge-indigo">11.25 - 11.26</span>
+          </div>
+          <ul class="batch-list">
+            <li><strong>11/25：</strong>后端完成「SEO对接、广告+埋点」；后台提测「违规词库、SEO对接、广告+埋点、落地页、帖子评论优化」；Web/H5 提测「UP主模式、SEO对接」；APP 提测「落地页、支付渠道、草稿优化」。</li>
+            <li><strong>11/26（开发全量封口）：</strong>go 后端 &amp; 管理后台完成并提测「13-真人原创分类增加 UP 主模式」，至此 23 项需求 100% 提测完毕。</li>
+          </ul>
+        </div>
+
+        <div class="batch-card" style="border-color: #93c5fd; background: #f0f7ff;">
+          <div class="batch-head">
+            <span class="batch-title">开发完成与集中回归验收</span>
+            <span class="badge badge-amber">11.26 - 11.28</span>
+          </div>
+          <ul class="batch-list">
+            <li><strong>全端开发完成日期：</strong>客户端 Web / H5 / APP 于 <strong>11/25</strong> 完成全部提测；go后端及管理后台于 <strong>11/26</strong> 完成全部交付。</li>
+            <li><strong>集中测试与回归（11/26 - 11/28上午）：</strong>测试团队（林天舒、左一、魏新）于 11/26-11/27 完成主力需求验证，11/28 上午完成「02-SEO对接」及全端细节问题集中回归封版。</li>
+            <li><strong>正式整体验收（11/28 下午）：</strong>启动运营、UI、三方广告及埋点全量验收。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Code Review 机制 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">3</span>
+        Code Review 范围、评审机制、准入条件及整改节点
+      </div>
+      <div class="two-col">
+        <div class="info-block">
+          <h4>Review 范围与评审分工</h4>
+          <ul>
+            <li><strong>覆盖范围：</strong>V1.1 全部 23 项需求的业务代码、免登录鉴权逻辑、收费与支付渠道校验、广告 SDK 埋点触发及 SEO 渲染代码。</li>
+            <li><strong>代码质量初筛（主力方式）：</strong>以<strong>本地 AI 代码扫描为主</strong>，提交代码前在本地 IDE/CLI 运行 AI 静态扫描，自动拦截语法异味、空指针、并发安全及硬编码风险。</li>
+            <li><strong>人工交叉评审人：</strong>
+              <br>• go 后端：壹白 &harr; 亮亮（重点核查收费/权限/事务一致性）
+              <br>• 前端（Web/H5/后台）：雷奥、迪卢克、大童 互审（重点核查SEO/埋点/表格组件）
+              <br>• APP 端：拉尔夫 &harr; 清远（重点核查生命周期/广告回调/防闪退）
+            </li>
+          </ul>
+        </div>
+        <div class="info-block">
+          <h4>合并准入条件（Merge Gate）与整改时间</h4>
+          <ul>
+            <li><strong>准入条件 1：</strong>本地 AI 扫描结果达到 0 阻断级（Blocker/Critical）缺陷及 0 高危安全告警。</li>
+            <li><strong>准入条件 2：</strong>核心交易及改造模块完成交叉 Review，所有 Review 意见已解决（Resolved）。</li>
+            <li><strong>准入条件 3：</strong>本地编译构建通过，且接口自测/冒烟验证无异常，Commit 信息规范关联需求号。</li>
+            <li><strong>整改截止时间：</strong>跟随提测批次每日清零，<strong>全量扫描告警及 CR 问题最终整改截止时间为 2026.11.27 18:00</strong>，保障 11/28 上午测试平滑回归封版。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 风险管理矩阵 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">4</span>
+        专项风险评估与管控（整体低风险 · 可控）
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>风险类别</th>
+              <th>当前状态与风险描述</th>
+              <th>风险等级</th>
+              <th>对应负责人</th>
+              <th>预计解决时间</th>
+              <th>对交付的影响</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>接口风险</strong></td>
+              <td>21 项后端接口已全部完成并投入测试，主流程联调顺畅；仅剩余部分异常入参提示、UP主模式及 SEO 边缘字段随测试微调。</td>
+              <td><span class="badge badge-green">低风险</span></td>
+              <td>壹白、亮亮</td>
+              <td>2026.11.27 18:00 前</td>
+              <td>无阻塞性影响，可按期交付。</td>
+            </tr>
+            <tr>
+              <td><strong>环境风险</strong></td>
+              <td>测试环境整体稳定；需关注“免登录”与“支付渠道迭代”切换期间缓存清理及三方测试沙箱环境配置一致性。</td>
+              <td><span class="badge badge-green">低风险</span></td>
+              <td>壹白、亮亮、大童</td>
+              <td>2026.11.27 12:00 前</td>
+              <td>已完成常规检查，不影响回归与验收。</td>
+            </tr>
+            <tr>
+              <td><strong>权限风险</strong></td>
+              <td>涉及“用户体系免登录改造”“后台批量赠送权益”“违规词库管理”接口鉴权边界，需确保无未授权访问漏洞。</td>
+              <td><span class="badge badge-green">低风险</span></td>
+              <td>壹白、大童、林天舒</td>
+              <td>2026.11.27 回归期闭环</td>
+              <td>测试专项用例已覆盖，整体安全可控。</td>
+            </tr>
+            <tr>
+              <td><strong>测试交接风险</strong></td>
+              <td>23 项需求均已提测；需核对排期个别缺省记录（如 Row 21/23 客户端Web负责人留空但标“已提测”、Row 6 日期笔误），确保多端用例无漏测。</td>
+              <td><span class="badge badge-green">低风险</span></td>
+              <td>魏新、左一、林天舒<br>协同 迪卢克、大童</td>
+              <td>2026.11.27 18:00 前</td>
+              <td>通过回归检查清单核验即可消除，无交付风险。</td>
+            </tr>
+            <tr>
+              <td><strong>App 资源风险</strong></td>
+              <td>APP 端 15 项需求已于 11/25 全部提测完毕，当前研发峰值已过，仅剩测试反馈细节调优与三方广告埋点联调打包。</td>
+              <td><span class="badge badge-green">低风险</span></td>
+              <td>清远、拉尔夫</td>
+              <td>2026.11.27 下班前</td>
+              <td>人力充裕，可如期产出验收安装包。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 5. 12月度工作计划 -->
+    <section class="section">
+      <div class="section-title">
+        <span class="section-num">5</span>
+        12 月度工作计划
+      </div>
+      <div class="plan-grid">
+        <div class="plan-item">
+          <div class="plan-step">PLAN 01 · 换链对接</div>
+          <div class="plan-text">完善换链的对接及相应业务逻辑处理，保障外链与渠道跳转稳定性。</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">PLAN 02 · 支付风控</div>
+          <div class="plan-text">完善支付投诉的监测机制及业务逻辑处理，降低交易异常与客诉风险。</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">PLAN 03 · 存量打磨</div>
+          <div class="plan-text">完善 V1.0 和 V1.1 版本中已知细节问题的持续优化与体验提升。</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">PLAN 04 · 流程规范</div>
+          <div class="plan-text">整顿开发和测试协作流程，规范明确各岗位衔接的交付质量与准入标准。</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-step">PLAN 05 · 需求迭代</div>
+          <div class="plan-text">跟进运营 V1.2 及后续新版本需求的评审、排期与研发推进。</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer">
+      数据源：V1.1 版本迭代排期表（共 23 项需求） · 汇报周期：2026.11.23 - 2026.11.28
+    </div>
+  </div>
+</body>
+</html>
